@@ -2,13 +2,15 @@ import { useState } from "react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { AuthLayout } from "@/features/auth/components/auth-layout";
-import { GoogleAuthButton } from "@/features/auth/components/google-auth-button";
+import { GoogleSignInButton } from "@/features/auth/components/google-sign-in-button";
 import { FormField } from "@/components/forms/form-field";
 import { PasswordField } from "@/components/forms/password-field";
 import { ErrorBanner } from "@/components/forms/error-banner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { authService } from "@/features/auth/services/auth.service";
+import { googleAuthService } from "@/features/auth/services/google-auth.service";
+import type { GoogleAuthRequest } from "@/features/auth/types/google-auth";
 import { nextPathForUser } from "@/features/auth/lib/routing";
 import { normalizeError, type AppError } from "@/lib/api/errors";
 
@@ -57,11 +59,11 @@ function LoginPage() {
     }
   }
 
-  async function handleGoogleSignIn(credential: string) {
+  async function handleGoogleSignIn(request: GoogleAuthRequest) {
     setError(null);
     setGoogleSubmitting(true);
     try {
-      const session = await authService.signInWithGoogle(credential);
+      const session = await googleAuthService.authenticate(request);
       setUser(session.user);
       navigate({ to: nextPathForUser(session.user) });
     } catch (caught) {
@@ -87,15 +89,12 @@ function LoginPage() {
       <form className="space-y-4" onSubmit={handleSubmit} noValidate>
         <ErrorBanner error={error} />
 
-        <GoogleAuthButton
-          onCredential={(credential) => void handleGoogleSignIn(credential)}
-          loading={googleSubmitting}
-        />
+        <GoogleSignInButton onAuthenticate={handleGoogleSignIn} loading={googleSubmitting} />
 
         <div className="flex items-center gap-3 py-1" aria-hidden="true">
           <div className="h-px flex-1 bg-border" />
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            Or
+            Or sign in with email
           </span>
           <div className="h-px flex-1 bg-border" />
         </div>

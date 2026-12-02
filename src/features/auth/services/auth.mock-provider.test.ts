@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { mockAuthProvider } from "./auth.mock-provider";
+import type { MockGoogleAccount } from "../types/google-auth";
 
 beforeEach(() => {
   const data = new Map<string, string>();
@@ -37,5 +38,25 @@ describe("mock Google authentication flow", () => {
     expect(returningSession.user.email).toBe("google-user@campmatch.local");
     expect(returningSession.user.role).toBe("owner");
     expect(returningSession.user.emailVerified).toBe(true);
+  });
+
+  it("creates a session from the selected mock Google profile", async () => {
+    const account: MockGoogleAccount = {
+      id: "google_demo_selected",
+      fullName: "Sam Example",
+      email: "sam@example.test",
+      picture: "https://example.test/sam.jpg",
+    };
+
+    const session = await mockAuthProvider.signInWithGoogle({ kind: "mock", account });
+
+    expect(session.user).toMatchObject({
+      id: account.id,
+      fullName: account.fullName,
+      email: account.email,
+      profileImageUrl: account.picture,
+      emailVerified: true,
+      role: null,
+    });
   });
 });

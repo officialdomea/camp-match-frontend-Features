@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { OnboardingProgress } from "./onboarding-progress";
+import { CampMatchLogo } from "@/components/common/camp-match-logo";
 
 export function OnboardingLayout({
   eyebrow,
@@ -24,9 +25,7 @@ export function OnboardingLayout({
       <header className="border-b border-border bg-surface/90 px-4 py-4 backdrop-blur-md sm:px-6">
         <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
           <Link to="/" className="flex items-center gap-2" aria-label="Camp Match home">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
-              CM
-            </span>
+            <CampMatchLogo className="size-8 shrink-0" />
           </Link>
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             {eyebrow}

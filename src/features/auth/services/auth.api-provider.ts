@@ -11,6 +11,7 @@ import type {
 } from "@/types/auth";
 import type { ProfileUpdateInput } from "@/types/profile";
 import type { AuthProvider } from "./auth.provider";
+import type { GoogleAuthInput } from "../types/google-auth";
 
 /**
  * Real backend implementation. Paths are relative to `env.apiBaseUrl` and are
@@ -19,14 +20,22 @@ import type { AuthProvider } from "./auth.provider";
 let currentSession: Session | null = null;
 
 export const apiAuthProvider: AuthProvider = {
-  async signInWithGoogle(credential) {
+  async signInWithGoogle(request?: GoogleAuthInput) {
+    const credential =
+      typeof request === "string"
+        ? request
+        : request?.kind === "credential"
+          ? request.credential
+          : "";
     if (!credential) {
       throw createAppError("VALIDATION_ERROR", {
         message: "Google did not return an authentication credential. Please try again.",
       });
     }
 
-    const session = await apiClient.post<Session>("/auth/google", { body: { credential } });
+    const session = await apiClient.post<Session>("/auth/google", {
+      body: { credential },
+    });
     currentSession = session;
     return session;
   },

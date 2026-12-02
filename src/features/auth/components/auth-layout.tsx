@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
+import { CampMatchLogo } from "@/components/common/camp-match-logo";
 
 export function AuthLayout({
   title,
@@ -18,9 +19,7 @@ export function AuthLayout({
       <header className="px-4 pt-6 sm:px-6">
         <div className="mx-auto flex w-full max-w-lg items-center justify-between">
           <Link to="/" className="flex items-center gap-2" aria-label="Camp Match home">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-              CM
-            </span>
+            <CampMatchLogo className="size-9 shrink-0" />
             <span className="text-base font-semibold tracking-tight">Camp Match</span>
           </Link>
           <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">

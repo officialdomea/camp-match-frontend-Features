@@ -12,6 +12,7 @@ import type {
 import type { ProfileUpdateInput } from "@/types/profile";
 import { findUniversityById, isSupportedUniversityId } from "@/data/mock/universities";
 import type { AuthProvider } from "./auth.provider";
+import type { GoogleAuthInput } from "../types/google-auth";
 
 /**
  * DEMO ONLY — in-browser stand-in for the FastAPI auth API.
@@ -133,15 +134,32 @@ function makeUser(input: {
 }
 
 export const mockAuthProvider: AuthProvider = {
-  async signInWithGoogle() {
+  async signInWithGoogle(request?: GoogleAuthInput) {
     await delay(null, 700);
     let user: AuthUser | null = null;
 
-    try {
-      const stored = window.localStorage.getItem(GOOGLE_PROFILE_KEY);
-      user = stored ? (JSON.parse(stored) as AuthUser) : null;
-    } catch {
-      user = null;
+    if (request && typeof request !== "string" && request.kind === "mock") {
+      user = {
+        id: request.account.id,
+        fullName: request.account.fullName,
+        profileImageUrl: request.account.picture,
+        email: request.account.email,
+        phone: "",
+        role: null,
+        accountStatus: "active",
+        emailVerified: true,
+        onboardingComplete: false,
+        identityVerification: "not_started",
+      };
+    }
+
+    if (!user) {
+      try {
+        const stored = window.localStorage.getItem(GOOGLE_PROFILE_KEY);
+        user = stored ? (JSON.parse(stored) as AuthUser) : null;
+      } catch {
+        user = null;
+      }
     }
 
     return writeSession({

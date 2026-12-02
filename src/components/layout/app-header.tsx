@@ -3,6 +3,7 @@ import { Bell, LogOut, Search, User } from "lucide-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { CampMatchLogo } from "@/components/common/camp-match-logo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,9 +40,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur-md">
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2" aria-label="Camp Match home">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-            CM
-          </span>
+          <CampMatchLogo className="size-9 shrink-0" />
           <span className="hidden text-base font-semibold tracking-tight sm:block">Camp Match</span>
         </Link>
 

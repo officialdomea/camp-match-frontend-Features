@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { env } from "@/lib/env";
+import { authConfig } from "../services/auth.config";
 import "./google-auth-button.css";
 
 type GoogleCredentialResponse = {
@@ -73,14 +74,16 @@ export function GoogleAuthButton({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const onCredentialRef = useRef(onCredential);
-  const [initializing, setInitializing] = useState(!env.useMockData && Boolean(env.googleClientId));
+  const [initializing, setInitializing] = useState(
+    authConfig.googleAuthMode === "google" && Boolean(env.googleClientId),
+  );
   const [initializationError, setInitializationError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   onCredentialRef.current = onCredential;
 
   useEffect(() => {
-    if (env.useMockData || !env.googleClientId) return;
+    if (authConfig.googleAuthMode === "mock" || !env.googleClientId) return;
 
     let active = true;
     let renderedWidth = 0;
@@ -148,7 +151,7 @@ export function GoogleAuthButton({
     };
   }, [attempt]);
 
-  if (env.useMockData) {
+  if (authConfig.googleAuthMode === "mock") {
     return (
       <p className="text-center text-sm text-muted-foreground" role="note">
         Google sign-in is unavailable in demo mode.

@@ -6,6 +6,7 @@ import listingTwo from "@/assets/listing-2.jpg";
 import listingThree from "@/assets/listing-3.jpg";
 import listingFour from "@/assets/listing-4.jpg";
 import listingFive from "@/assets/listing-5.jpg";
+import { CampMatchLogo } from "@/components/common/camp-match-logo";
 import { Button } from "@/components/ui/button";
 import { markIntroCompleted } from "./persistence";
 import "./intro-experience.css";
@@ -124,7 +125,7 @@ export function IntroExperience() {
         <header className="camp-intro__header">
           <a className="camp-intro__brand" href="/" aria-label="Camp Match home">
             <span className="camp-intro__brand-mark" aria-hidden="true">
-              <Building2 />
+              <CampMatchLogo className="size-full rounded-[inherit]" />
             </span>
             <span>CAMP MATCH</span>
           </a>
