@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ProfilePhoto } from "@/components/common/profile-photo";
 import type { AuthUser } from "@/types/auth";
+import { AccountSecuritySettings } from "./account-security-settings";
 
 export function ProfileShell({
   user,
@@ -28,6 +29,7 @@ export function ProfileShell({
         </div>
       </header>
       {children}
+      <AccountSecuritySettings />
     </div>
   );
 }

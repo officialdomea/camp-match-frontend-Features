@@ -22,6 +22,10 @@ import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ScoutRouteImport } from './routes/scout'
 import { Route as SelectRoleRouteImport } from './routes/select-role'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as AdminIssuesRouteImport } from './routes/admin.issues'
+import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminSafetyRouteImport } from './routes/admin.safety'
+import { Route as AdminVerificationsRouteImport } from './routes/admin.verifications'
 import { Route as ListingsListingIdRouteImport } from './routes/listings.$listingId'
 import { Route as OnboardingOwnerRouteImport } from './routes/onboarding.owner'
 import { Route as OnboardingScoutRouteImport } from './routes/onboarding.scout'
@@ -104,6 +108,26 @@ const SelectRoleRoute = SelectRoleRouteImport.update({
 const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
   path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIssuesRoute = AdminIssuesRouteImport.update({
+  id: '/admin/issues',
+  path: '/admin/issues',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
+  id: '/admin/payments',
+  path: '/admin/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSafetyRoute = AdminSafetyRouteImport.update({
+  id: '/admin/safety',
+  path: '/admin/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminVerificationsRoute = AdminVerificationsRouteImport.update({
+  id: '/admin/verifications',
+  path: '/admin/verifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListingsListingIdRoute = ListingsListingIdRouteImport.update({
@@ -218,6 +242,10 @@ export interface FileRoutesByFullPath {
   '/scout': typeof ScoutRouteWithChildren
   '/select-role': typeof SelectRoleRoute
   '/verify': typeof VerifyRoute
+  '/admin/issues': typeof AdminIssuesRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/safety': typeof AdminSafetyRoute
+  '/admin/verifications': typeof AdminVerificationsRoute
   '/listings/$listingId': typeof ListingsListingIdRoute
   '/onboarding/owner': typeof OnboardingOwnerRoute
   '/onboarding/scout': typeof OnboardingScoutRoute
@@ -251,6 +279,10 @@ export interface FileRoutesByTo {
   '/scout': typeof ScoutRouteWithChildren
   '/select-role': typeof SelectRoleRoute
   '/verify': typeof VerifyRoute
+  '/admin/issues': typeof AdminIssuesRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/safety': typeof AdminSafetyRoute
+  '/admin/verifications': typeof AdminVerificationsRoute
   '/listings/$listingId': typeof ListingsListingIdRoute
   '/onboarding/owner': typeof OnboardingOwnerRoute
   '/onboarding/scout': typeof OnboardingScoutRoute
@@ -285,6 +317,10 @@ export interface FileRoutesById {
   '/scout': typeof ScoutRouteWithChildren
   '/select-role': typeof SelectRoleRoute
   '/verify': typeof VerifyRoute
+  '/admin/issues': typeof AdminIssuesRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/safety': typeof AdminSafetyRoute
+  '/admin/verifications': typeof AdminVerificationsRoute
   '/listings/$listingId': typeof ListingsListingIdRoute
   '/onboarding/owner': typeof OnboardingOwnerRoute
   '/onboarding/scout': typeof OnboardingScoutRoute
@@ -320,6 +356,10 @@ export interface FileRouteTypes {
     | '/scout'
     | '/select-role'
     | '/verify'
+    | '/admin/issues'
+    | '/admin/payments'
+    | '/admin/safety'
+    | '/admin/verifications'
     | '/listings/$listingId'
     | '/onboarding/owner'
     | '/onboarding/scout'
@@ -353,6 +393,10 @@ export interface FileRouteTypes {
     | '/scout'
     | '/select-role'
     | '/verify'
+    | '/admin/issues'
+    | '/admin/payments'
+    | '/admin/safety'
+    | '/admin/verifications'
     | '/listings/$listingId'
     | '/onboarding/owner'
     | '/onboarding/scout'
@@ -386,6 +430,10 @@ export interface FileRouteTypes {
     | '/scout'
     | '/select-role'
     | '/verify'
+    | '/admin/issues'
+    | '/admin/payments'
+    | '/admin/safety'
+    | '/admin/verifications'
     | '/listings/$listingId'
     | '/onboarding/owner'
     | '/onboarding/scout'
@@ -420,6 +468,10 @@ export interface RootRouteChildren {
   ScoutRoute: typeof ScoutRouteWithChildren
   SelectRoleRoute: typeof SelectRoleRoute
   VerifyRoute: typeof VerifyRoute
+  AdminIssuesRoute: typeof AdminIssuesRoute
+  AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminSafetyRoute: typeof AdminSafetyRoute
+  AdminVerificationsRoute: typeof AdminVerificationsRoute
   ListingsListingIdRoute: typeof ListingsListingIdRoute
   OnboardingOwnerRoute: typeof OnboardingOwnerRoute
   OnboardingScoutRoute: typeof OnboardingScoutRoute
@@ -518,6 +570,34 @@ declare module '@tanstack/react-router' {
       path: '/verify'
       fullPath: '/verify'
       preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/issues': {
+      id: '/admin/issues'
+      path: '/admin/issues'
+      fullPath: '/admin/issues'
+      preLoaderRoute: typeof AdminIssuesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/admin/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/safety': {
+      id: '/admin/safety'
+      path: '/admin/safety'
+      fullPath: '/admin/safety'
+      preLoaderRoute: typeof AdminSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/verifications': {
+      id: '/admin/verifications'
+      path: '/admin/verifications'
+      fullPath: '/admin/verifications'
+      preLoaderRoute: typeof AdminVerificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/listings/$listingId': {
@@ -752,6 +832,10 @@ const rootRouteChildren: RootRouteChildren = {
   ScoutRoute: ScoutRouteWithChildren,
   SelectRoleRoute: SelectRoleRoute,
   VerifyRoute: VerifyRoute,
+  AdminIssuesRoute: AdminIssuesRoute,
+  AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminSafetyRoute: AdminSafetyRoute,
+  AdminVerificationsRoute: AdminVerificationsRoute,
   ListingsListingIdRoute: ListingsListingIdRoute,
   OnboardingOwnerRoute: OnboardingOwnerRoute,
   OnboardingScoutRoute: OnboardingScoutRoute,
