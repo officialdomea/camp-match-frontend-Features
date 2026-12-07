@@ -64,11 +64,10 @@ Camp Match is actively under development with a strong emphasis on:
 
 ## Google sign-in
 
-Google sign-in defaults to a frontend-only simulation. Set
-`VITE_GOOGLE_AUTH_MODE=mock` (the default) to choose one of the sample profiles;
-the app does not read browser Google accounts or request Google credentials.
-For Google Identity Services, set `VITE_GOOGLE_AUTH_MODE=google`, configure the
-public `VITE_GOOGLE_CLIENT_ID`, and set `VITE_USE_MOCK_DATA=false`. The API
-provider is prepared for `POST /api/v1/auth/google` to verify a submitted Google
-credential and return the standard authentication `Session` response. Never
-put a Google client secret in a `VITE_` variable.
+Login and registration use Google's official Google Identity Services account
+chooser in a frontend-only preview flow. Copy `.env.example` to `.env.local`,
+set the public `VITE_GOOGLE_CLIENT_ID`, and register the app origin in Google
+Cloud Console. The selected profile is kept in the existing browser-only auth
+state; no Camp Match backend authentication is performed. Never put a Google
+client secret in a `VITE_` variable. See
+`CAMP_MATCH_GOOGLE_ACCOUNT_CHOOSER_IMPLEMENTATION.md` for details.

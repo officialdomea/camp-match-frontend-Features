@@ -12,7 +12,6 @@ import { authService } from "@/features/auth/services/auth.service";
 import { googleAuthService } from "@/features/auth/services/google-auth.service";
 import { createAppError, normalizeError, type AppError } from "@/lib/api/errors";
 import { nextPathForUser } from "@/features/auth/lib/routing";
-import type { GoogleAuthRequest } from "@/features/auth/types/google-auth";
 
 export const Route = createFileRoute("/register")({
   head: () => ({
@@ -77,11 +76,11 @@ function RegisterPage() {
     }
   }
 
-  async function handleGoogleSignIn(request: GoogleAuthRequest) {
+  async function handleGoogleSignIn(accessToken: string) {
     setError(null);
     setGoogleSubmitting(true);
     try {
-      const session = await googleAuthService.authenticate(request);
+      const session = await googleAuthService.authenticate(accessToken);
       setUser(session.user);
       navigate({ to: nextPathForUser(session.user) });
     } catch (caught) {
@@ -107,7 +106,11 @@ function RegisterPage() {
       <form className="space-y-4" onSubmit={handleSubmit} noValidate>
         <ErrorBanner error={error} />
 
-        <GoogleSignInButton onAuthenticate={handleGoogleSignIn} loading={googleSubmitting} />
+        <GoogleSignInButton
+          label="Sign up with Google"
+          onAuthenticate={handleGoogleSignIn}
+          loading={googleSubmitting}
+        />
 
         <div className="flex items-center gap-3 py-1" aria-hidden="true">
           <div className="h-px flex-1 bg-border" />

@@ -5,6 +5,7 @@ import { AuthLayout } from "@/features/auth/components/auth-layout";
 import { RoleCard, roleOptions } from "@/features/auth/components/role-card";
 import { ErrorBanner } from "@/components/forms/error-banner";
 import { Button } from "@/components/ui/button";
+import { ProfilePhoto } from "@/components/common/profile-photo";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { authService } from "@/features/auth/services/auth.service";
 import { onboardingPath } from "@/features/auth/lib/routing";
@@ -63,6 +64,24 @@ function SelectRolePage() {
     >
       <div className="space-y-4">
         <ErrorBanner error={error} />
+
+        {state.status === "authenticated" && state.user.id.startsWith("google_preview_") ? (
+          <div className="space-y-3 rounded-xl border border-border bg-card p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Selected Google account
+            </p>
+            <div className="flex items-center gap-3">
+              <ProfilePhoto user={state.user} />
+              <div className="min-w-0">
+                <p className="truncate font-medium text-foreground">{state.user.fullName}</p>
+                <p className="truncate text-sm text-muted-foreground">{state.user.email}</p>
+              </div>
+            </div>
+            <p className="text-xs leading-5 text-muted-foreground" role="note">
+              Frontend preview only. No Camp Match backend account or session was created.
+            </p>
+          </div>
+        ) : null}
 
         <div role="radiogroup" aria-label="Account type" className="space-y-3">
           {roleOptions.map((option) => (

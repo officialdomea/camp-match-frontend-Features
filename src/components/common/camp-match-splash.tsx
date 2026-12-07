@@ -19,7 +19,6 @@ export function CampMatchSplash({ children, ready }: CampMatchSplashProps) {
   const [audioStatus, setAudioStatus] = useState<CampMatchAudioStatus>("loading");
   const [minimumElapsed, setMinimumElapsed] = useState(false);
   const [exiting, setExiting] = useState(false);
-  const [animationStarted, setAnimationStarted] = useState(false);
   const timelineRef = useRef<HTMLSpanElement>(null);
   const audioControllerRef = useRef<ReturnType<typeof getCampMatchAudioController> | null>(null);
 
@@ -43,11 +42,9 @@ export function CampMatchSplash({ children, ready }: CampMatchSplashProps) {
   }, []);
 
   useEffect(() => {
-    if (audioStatus === "playing") setAnimationStarted(true);
-  }, [audioStatus]);
-
-  useEffect(() => {
-    if (ready && minimumElapsed && audioStatus === "finished") setExiting(true);
+    if (ready && minimumElapsed && audioStatus !== "playing") {
+      setExiting(true);
+    }
   }, [audioStatus, minimumElapsed, ready]);
 
   return (
@@ -55,12 +52,12 @@ export function CampMatchSplash({ children, ready }: CampMatchSplashProps) {
       {children}
       {visible ? (
         <div
-          className={`camp-match-splash${animationStarted ? " camp-match-splash--started" : ""}${exiting ? " camp-match-splash--exiting" : ""}`}
+          className={`camp-match-splash camp-match-splash--started${exiting ? " camp-match-splash--exiting" : ""}`}
           role="status"
           aria-label="Loading Camp Match"
           onTransitionEnd={(event) => {
             if (event.target !== event.currentTarget || event.propertyName !== "opacity") return;
-            if (ready && minimumElapsed && audioStatus === "finished") setVisible(false);
+            if (ready && minimumElapsed && audioStatus !== "playing") setVisible(false);
           }}
         >
           <span
@@ -87,38 +84,6 @@ export function CampMatchSplash({ children, ready }: CampMatchSplashProps) {
             </div>
             <p className="camp-match-splash__wordmark">CAMP MATCH</p>
             <p className="camp-match-splash__tagline">Find your space, connect with confidence.</p>
-            <div className="camp-match-splash__audio-action" aria-live="polite">
-              {audioStatus === "blocked" ? (
-                <button
-                  type="button"
-                  className="camp-match-splash__audio-button"
-                  onClick={() => audioControllerRef.current?.startFromUserGesture()}
-                >
-                  Tap to begin
-                </button>
-              ) : null}
-              {audioStatus === "paused" ? (
-                <button
-                  type="button"
-                  className="camp-match-splash__audio-button"
-                  onClick={() => audioControllerRef.current?.startFromUserGesture()}
-                >
-                  Tap to resume
-                </button>
-              ) : null}
-              {audioStatus === "failed" ? (
-                <div className="camp-match-splash__audio-error" role="alert">
-                  <span>Camp Match audio couldn’t be played.</span>
-                  <button
-                    type="button"
-                    className="camp-match-splash__audio-button"
-                    onClick={() => audioControllerRef.current?.startFromUserGesture()}
-                  >
-                    Retry audio
-                  </button>
-                </div>
-              ) : null}
-            </div>
             <div className="camp-match-splash__loading" aria-hidden="true">
               <span />
             </div>

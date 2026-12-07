@@ -8,7 +8,6 @@ import type {
   VerifyPayload,
 } from "@/types/auth";
 import type { ProfileUpdateInput } from "@/types/profile";
-import type { GoogleAuthInput } from "../types/google-auth";
 
 /**
  * The contract every auth data source must satisfy. Swapping the mock for the
@@ -20,7 +19,6 @@ export type AuthProvider = {
   getAccessToken(): string | null;
   refreshSession(): Promise<Session>;
   clearSession(): Promise<void>;
-  signInWithGoogle(request?: GoogleAuthInput): Promise<Session>;
   login(payload: LoginPayload): Promise<Session>;
   register(payload: RegisterPayload): Promise<Session>;
   verifyAccount(payload: VerifyPayload): Promise<AuthUser>;

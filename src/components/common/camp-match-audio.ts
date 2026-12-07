@@ -55,31 +55,6 @@ class CampMatchAudioController {
     this.startWhenReady();
   }
 
-  startFromUserGesture() {
-    this.initialize();
-    const audio = this.audio;
-    if (!audio || this.status === "playing" || this.status === "finished" || this.playPending)
-      return;
-
-    this.autoplayRequested = false;
-    if (this.status === "failed" || audio.error || audio.ended) {
-      this.clearLoadTimeout();
-      this.clearPlayingTimeout();
-      this.playPending = false;
-      this.playAttempt += 1;
-      try {
-        audio.currentTime = 0;
-      } catch {
-        // The media may not be seekable until its metadata has loaded.
-      }
-      audio.load();
-      this.setStatus("loading");
-      this.scheduleLoadTimeout();
-    }
-
-    this.play();
-  }
-
   private readonly handleCanPlay = () => {
     this.clearLoadTimeout();
     if (this.autoplayRequested) this.startWhenReady();

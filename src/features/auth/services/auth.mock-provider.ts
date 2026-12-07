@@ -12,14 +12,13 @@ import type {
 import type { ProfileUpdateInput } from "@/types/profile";
 import { findUniversityById, isSupportedUniversityId } from "@/data/mock/universities";
 import type { AuthProvider } from "./auth.provider";
-import type { GoogleAuthInput } from "../types/google-auth";
+import type { GoogleProfile } from "../types/google-auth";
 
 /**
  * DEMO ONLY — in-browser stand-in for the FastAPI auth API.
  * No password is ever persisted; the "session" is an opaque mock token.
  */
 const SESSION_KEY = "campmatch.session";
-const GOOGLE_PROFILE_KEY = "campmatch.mock-google-profile";
 // Temporary browser-only preview state. A real provider will return a durable media reference.
 const temporaryProfileImages = new Map<string, string>();
 
@@ -92,9 +91,6 @@ function writeSession(session: Session): Session {
       SESSION_KEY,
       JSON.stringify({ ...normalized, user: persistedUser }),
     );
-    if (normalized.user.email === "google-user@campmatch.local") {
-      window.localStorage.setItem(GOOGLE_PROFILE_KEY, JSON.stringify(persistedUser));
-    }
   } catch {
     /* storage unavailable */
   }
@@ -133,55 +129,42 @@ function makeUser(input: {
   };
 }
 
+export async function createFrontendGoogleSession(profile: GoogleProfile): Promise<Session> {
+  await delay(null, 300);
+  const id = `google_preview_${encodeURIComponent(profile.subject)}`;
+  const currentUser = readSession()?.user;
+  const existingUser = currentUser?.id === id ? currentUser : null;
+  const user: AuthUser = {
+    ...(existingUser ?? {
+      id,
+      fullName: profile.fullName,
+      email: profile.email,
+      phone: "",
+      role: null,
+      accountStatus: "pending_verification",
+      emailVerified: false,
+      onboardingComplete: false,
+      identityVerification: "not_started",
+    }),
+    id,
+    fullName: profile.fullName,
+    email: profile.email,
+    accountStatus: profile.emailVerified ? "active" : "pending_verification",
+    emailVerified: profile.emailVerified,
+    ...(profile.picture ? { profileImageUrl: profile.picture } : {}),
+  };
+
+  return writeSession({
+    accessToken: "frontend-google-preview-token",
+    refreshToken: "frontend-google-preview-token",
+    tokenType: "bearer",
+    issuedAt: new Date().toISOString(),
+    expiresAt: nextExpiry(),
+    user,
+  });
+}
+
 export const mockAuthProvider: AuthProvider = {
-  async signInWithGoogle(request?: GoogleAuthInput) {
-    await delay(null, 700);
-    let user: AuthUser | null = null;
-
-    if (request && typeof request !== "string" && request.kind === "mock") {
-      user = {
-        id: request.account.id,
-        fullName: request.account.fullName,
-        profileImageUrl: request.account.picture,
-        email: request.account.email,
-        phone: "",
-        role: null,
-        accountStatus: "active",
-        emailVerified: true,
-        onboardingComplete: false,
-        identityVerification: "not_started",
-      };
-    }
-
-    if (!user) {
-      try {
-        const stored = window.localStorage.getItem(GOOGLE_PROFILE_KEY);
-        user = stored ? (JSON.parse(stored) as AuthUser) : null;
-      } catch {
-        user = null;
-      }
-    }
-
-    return writeSession({
-      accessToken: "mock-google-access-token",
-      refreshToken: "mock-google-refresh-token",
-      tokenType: "bearer",
-      issuedAt: new Date().toISOString(),
-      expiresAt: nextExpiry(),
-      user: user ?? {
-        id: "usr_mock_google",
-        fullName: "Google User",
-        email: "google-user@campmatch.local",
-        phone: "",
-        role: null,
-        accountStatus: "pending_verification",
-        emailVerified: false,
-        onboardingComplete: false,
-        identityVerification: "not_started",
-      },
-    });
-  },
-
   async getCurrentUser() {
     const session = readSession();
     return delay(session?.user ?? null, 300);

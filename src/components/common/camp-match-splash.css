@@ -185,53 +185,6 @@
   text-align: center;
 }
 
-.camp-match-splash__audio-action {
-  display: grid;
-  min-height: 2.5rem;
-  place-items: center;
-  margin-top: 0.8rem;
-}
-
-.camp-match-splash__audio-button {
-  min-height: 2.5rem;
-  border: 1px solid #d9f1e8;
-  border-radius: 999px;
-  padding: 0.55rem 1.15rem;
-  background: #fff;
-  color: #087866;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease;
-}
-
-.camp-match-splash__audio-button:hover {
-  border-color: #087866;
-  background: #f7faf7;
-}
-
-.camp-match-splash__audio-button:focus-visible {
-  outline: 2px solid #087866;
-  outline-offset: 3px;
-}
-
-.camp-match-splash__audio-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  color: #9c3d20;
-  font-size: 0.8rem;
-}
-
-.camp-match-splash__audio-loading {
-  color: #586d67;
-  font-size: 0.8rem;
-}
-
 @keyframes camp-match-logo-intro {
   0% {
     opacity: 0;
@@ -335,9 +288,5 @@
 
   .camp-match-splash__loading span {
     animation: none;
-  }
-
-  .camp-match-splash__audio-button {
-    transition: none;
   }
 }

@@ -1,11 +1,7 @@
-export type MockGoogleAccount = {
-  id: string;
+export type GoogleProfile = {
+  subject: string;
   fullName: string;
   email: string;
-  picture: string;
+  emailVerified: boolean;
+  picture?: string;
 };
-
-export type GoogleAuthRequest =
-  { kind: "mock"; account: MockGoogleAccount } | { kind: "credential"; credential: string };
-
-export type GoogleAuthInput = GoogleAuthRequest | string;
